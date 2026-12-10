@@ -5,12 +5,12 @@
 #include <stdio.h>
 #include <stdint.h>
 
-void dump_mem(uint8_t *ptr, uint16_t size);
-void dump_mem2(uint8_t ptr[], uint16_t size);
+void dump_mem(uint8_t *ptr, size_t size);
+void dump_mem2(uint8_t ptr[], size_t size);
 
 int main(void) 
 {
-    uint32_t i = 0;
+    size_t i = 0;
     uint8_t c = 0;
 
     /* (1) Pointers arithmetic */
@@ -34,10 +34,10 @@ int main(void)
     /* Looping an array using pointer arithmetics */
     ptr = arr;
     for (i = 0; i < sizeof(arr); i++) {
-        printf("[%d] = %c\n", i, *(arr + i));
-        printf("[%d] = %c\n", i, *(ptr + i));
-        printf("[%d] = %c\n", i, arr[i]);
-        printf("[%d] = %c\n", i, ptr[i]);
+        printf("[%zu] = %c\n", i, *(arr + i));
+        printf("[%zu] = %c\n", i, *(ptr + i));
+        printf("[%zu] = %c\n", i, arr[i]);
+        printf("[%zu] = %c\n", i, ptr[i]);
     }
 
     /* Pointer duality */
@@ -78,24 +78,24 @@ int main(void)
 
 
 /* (3) As a pointer */
-void dump_mem(uint8_t *ptr, uint16_t size) {
-    uint16_t i = 0;
+void dump_mem(uint8_t *ptr, size_t size) {
+    size_t i = 0;
 
-    printf("[%p](%u):\n", ptr, size);
+    printf("[%p](%zu):\n", ptr, size);
     for (i = 0; i < size; ++i) {
-        printf("\t[%d] = %c\n", i, *ptr);
+        printf("\t[%zu] = %c\n", i, *ptr);
         ptr++;
         // and then switch to use the array version to show it also works
     }
 }
 
 /* (3) As an array  */
-void dump_mem2(uint8_t ptr[], uint16_t size) {
-    uint16_t i = 0;
+void dump_mem2(uint8_t ptr[], size_t size) {
+    size_t i = 0;
 
-    printf("[%p](%u):\n", ptr, size);
+    printf("[%p](%zu):\n", ptr, size);
     for (i = 0; i < size; ++i) {
-        printf("\t[%d] = %c\n", i, ptr[i]);
+        printf("\t[%zu] = %c\n", i, ptr[i]);
         // and then switch to use the pointers version to show it also works
     }
 }
