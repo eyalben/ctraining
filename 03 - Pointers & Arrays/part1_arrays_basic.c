@@ -9,6 +9,7 @@
 
 /* (5) */
 void print_array(int32_t arr[], size_t size);
+void print_sizes(int32_t arr[]);
 
 /* (6) Bad Macros */
 #define BAD_SQUARE(x) x * x
@@ -65,6 +66,10 @@ int main(void)
 
     /* (5) Passing array to a function */
     print_array(a1, NELEM(a1));
+
+    /* (5) sizeof / NELEM don't work inside a function */
+    printf("In main: sizeof = %zu, NELEM = %zu\n", sizeof(a1), NELEM(a1));
+    print_sizes(a1);
     
     return 0;
 }
@@ -75,4 +80,8 @@ void print_array(int32_t arr[], size_t size) {
     for (i = 0; i < size; i++) {
         printf("array[%zu] = %d\n", i, arr[i]);
     }
+}
+
+void print_sizes(int32_t arr[]) {
+    printf("In function: sizeof = %zu, NELEM = %zu\n", sizeof(arr), NELEM(arr));
 }
