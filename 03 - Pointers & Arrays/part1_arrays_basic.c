@@ -8,7 +8,7 @@
 #define NELEM(x) (sizeof((x)) / sizeof(x[0]))
 
 /* (5) */
-void print_array(int32_t arr[], uint32_t size);
+void print_array(int32_t arr[], size_t size);
 
 /* (6) Bad Macros */
 #define BAD_SQUARE(x) x * x
@@ -26,7 +26,7 @@ int main(void)
 {
     /* (1) Basic initialization */ 
     uint32_t array[10]; /* uninitialized */
-    uint32_t i = 0;
+    size_t i = 0;
 
     for (i = 0; i < 10; ++i) {
         array[i] = i*3;
@@ -34,7 +34,7 @@ int main(void)
 
     printf(">> Uninitialized array: \n");
     for (i = 0; i < 10; ++i) {
-        printf("array[%d] = %d\n", i, array[i]);
+        printf("array[%zu] = %d\n", i, array[i]);
     }
 
     /* (2) Initialization types */
@@ -69,10 +69,10 @@ int main(void)
     return 0;
 }
 
-void print_array(int32_t arr[], uint32_t size) {
-    int32_t i = 0;
+void print_array(int32_t arr[], size_t size) {
+    size_t i = 0;
 
     for (i = 0; i < size; i++) {
-        printf("array[%d] = %d\n", i, arr[i]);
+        printf("array[%zu] = %d\n", i, arr[i]);
     }
 }

@@ -20,7 +20,7 @@ void print_mul(int32_t arr[][3], size_t rows) {
     {
         for (j = 0; j < 3; j++) 
         {
-            printf("Array[%d][%d] = %d\n", i, j, arr[i][j]);
+            printf("Array[%zu][%zu] = %d\n", i, j, arr[i][j]);
         }
     }
 }
@@ -39,14 +39,14 @@ int main(void)
                         { 7, 8, 9 }};
 
     /* Looping over a multi-dim array */
-    int32_t i = 0;
-    int32_t j = 0;
+    size_t i = 0;
+    size_t j = 0;
 
     for (i = 0 ; i < 3 ; i++)
     {
         for (j = 0; j < 3; j++) 
         {
-            printf("Array[%d][%d] = %d\n", i, j, a3[i][j]);
+            printf("Array[%zu][%zu] = %d\n", i, j, a3[i][j]);
         }
     }
 
